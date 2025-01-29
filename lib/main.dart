@@ -139,7 +139,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                 children: [
                   buildButton("C", Colors.grey),
                   buildButton("␈", Colors.grey),
-                  buildButton("÷", Colors.orange),
+                  buildButton("÷", const Color.fromARGB(255, 234, 123, 153)),
                 ],
               ),
               Row(
@@ -147,7 +147,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   buildButton("7", Colors.grey.shade800),
                   buildButton("8", Colors.grey.shade800),
                   buildButton("9", Colors.grey.shade800),
-                  buildButton("×", Colors.orange),
+                  buildButton("×", const Color.fromARGB(255, 234, 123, 153)),
                 ],
               ),
               Row(
@@ -155,7 +155,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   buildButton("4", Colors.grey.shade800),
                   buildButton("5", Colors.grey.shade800),
                   buildButton("6", Colors.grey.shade800),
-                  buildButton("-", Colors.orange),
+                  buildButton("-", const Color.fromARGB(255, 234, 123, 153)),
                 ],
               ),
               Row(
@@ -163,14 +163,14 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   buildButton("1", Colors.grey.shade800),
                   buildButton("2", Colors.grey.shade800),
                   buildButton("3", Colors.grey.shade800),
-                  buildButton("+", Colors.orange),
+                  buildButton("+", const Color.fromARGB(255, 234, 123, 153)),
                 ],
               ),
               Row(
                 children: [
                   buildButton("0", Colors.grey.shade800),
                   buildButton(".", Colors.grey.shade800),
-                  buildButton("=", Colors.orange),
+                  buildButton("=", const Color.fromARGB(255, 234, 123, 153)),
                 ],
               ),
             ],
