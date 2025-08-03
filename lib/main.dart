@@ -1,181 +1,72 @@
-// main.dart
 import 'package:flutter/material.dart';
+import 'tictactoe.dart';
+import 'rock_paper_scissors.dart';
+import 'guess_number.dart';
+import 'memory_match.dart';
+import 'quiz_game.dart';
+import 'word_scramble.dart';
+import 'math_quiz.dart';
+import 'hangman.dart';
+import 'sliding_puzzle.dart';
+import 'color_match.dart';
 
-// ignore: prefer_typing_uninitialized_variables
-Future<void> main() async {
-  runApp(const CalculatorApp());
-}
+void main() => runApp(MyApp());
 
-class CalculatorApp extends StatelessWidget {
-  const CalculatorApp({super.key});
-
+class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Mini Game Hub',
+      theme: ThemeData(primarySwatch: Colors.deepPurple),
+      home: HomePage(),
       debugShowCheckedModeBanner: false,
-      title: 'Calculator',
-      theme: ThemeData(
-        primaryColor: Colors.black,
-        scaffoldBackgroundColor: Colors.black,
-      ),
-      home: const CalculatorPage(),
     );
   }
 }
 
-class CalculatorPage extends StatefulWidget {
-  const CalculatorPage({super.key});
-
-  @override
-  // ignore: library_private_types_in_public_api
-  _CalculatorPageState createState() => _CalculatorPageState();
-}
-
-class _CalculatorPageState extends State<CalculatorPage> {
-  String output = "0";
-  String _output = "0";
-  double num1 = 0.0;
-  double num2 = 0.0;
-  String operand = "";
-
-  buttonPressed(String buttonText) {
-    if (buttonText == "C") {
-      _output = "0";
-      num1 = 0.0;
-      num2 = 0.0;
-      operand = "";
-    } else if (buttonText == "␈") {
-      _output = _output.substring(0, _output.length - 1);
-      if (_output.isEmpty) {
-        _output = "0";
-      }
-    } else if (buttonText == "+" ||
-        buttonText == "-" ||
-        buttonText == "×" ||
-        buttonText == "÷") {
-      num1 = double.parse(output);
-      operand = buttonText;
-      _output = "0";
-    } else if (buttonText == "=") {
-      num2 = double.parse(output);
-
-      switch (operand) {
-        case "+":
-          _output = (num1 + num2).toString();
-          break;
-        case "-":
-          _output = (num1 - num2).toString();
-          break;
-        case "×":
-          _output = (num1 * num2).toString();
-          break;
-        case "÷":
-          _output = (num1 / num2).toString();
-          break;
-      }
-
-      num1 = 0.0;
-      num2 = 0.0;
-      operand = "";
-    } else {
-      if (_output == "0") {
-        _output = buttonText;
-      } else {
-        _output += buttonText;
-      }
-    }
-
-    setState(() {
-      output = double.parse(_output).toStringAsFixed(2);
-    });
-  }
-
-  Widget buildButton(String buttonText, Color color) {
-    return Expanded(
-      child: Container(
-        margin: const EdgeInsets.all(8.0),
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            shape: const CircleBorder(),
-            backgroundColor: color,
-            padding: const EdgeInsets.all(20.0),
-          ),
-          child: Text(
-            buttonText,
-            style: const TextStyle(
-                fontSize: 24.0,
-                fontWeight: FontWeight.bold,
-                color: Colors.white),
-          ),
-          onPressed: () => buttonPressed(buttonText),
-        ),
+class HomePage extends StatelessWidget {
+  Widget appButton(BuildContext context, String label, Widget page) {
+    return ElevatedButton(
+      onPressed: () =>
+          Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
+      style: ElevatedButton.styleFrom(
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        textStyle: TextStyle(fontSize: 18),
       ),
+      child: Text(label),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: <Widget>[
-          Container(
-            alignment: Alignment.centerRight,
-            padding:
-                const EdgeInsets.symmetric(vertical: 24.0, horizontal: 12.0),
-            child: Text(
-              output,
-              style: const TextStyle(
-                  fontSize: 48.0,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold),
-            ),
-          ),
-          const Expanded(
-            child: Divider(),
-          ),
-          Column(
-            children: [
-              Row(
-                children: [
-                  buildButton("C", Colors.grey),
-                  buildButton("␈", Colors.grey),
-                  buildButton("÷", const Color.fromARGB(255, 234, 123, 153)),
-                ],
-              ),
-              Row(
-                children: [
-                  buildButton("7", Colors.grey.shade800),
-                  buildButton("8", Colors.grey.shade800),
-                  buildButton("9", Colors.grey.shade800),
-                  buildButton("×", const Color.fromARGB(255, 234, 123, 153)),
-                ],
-              ),
-              Row(
-                children: [
-                  buildButton("4", Colors.grey.shade800),
-                  buildButton("5", Colors.grey.shade800),
-                  buildButton("6", Colors.grey.shade800),
-                  buildButton("-", const Color.fromARGB(255, 234, 123, 153)),
-                ],
-              ),
-              Row(
-                children: [
-                  buildButton("1", Colors.grey.shade800),
-                  buildButton("2", Colors.grey.shade800),
-                  buildButton("3", Colors.grey.shade800),
-                  buildButton("+", const Color.fromARGB(255, 234, 123, 153)),
-                ],
-              ),
-              Row(
-                children: [
-                  buildButton("0", Colors.grey.shade800),
-                  buildButton(".", Colors.grey.shade800),
-                  buildButton("=", const Color.fromARGB(255, 234, 123, 153)),
-                ],
-              ),
-            ],
-          ),
-        ],
+      appBar: AppBar(title: Text('🎮 ANDROID GAME HUB')),
+      body: Center(
+        child: ListView(
+          padding: EdgeInsets.all(20),
+          children: [
+            appButton(context, '❌ Tic Tac Toe', TicTacToePage()),
+            SizedBox(height: 12),
+            appButton(
+                context, '🪨 Rock Paper Scissors', RockPaperScissorsPage()),
+            SizedBox(height: 12),
+            appButton(context, '🎯 Guess the Number', GuessNumberPage()),
+            SizedBox(height: 12),
+            appButton(context, '🧠 Memory Match', MemoryMatchPage()),
+            SizedBox(height: 12),
+            appButton(context, '❓ Quiz Game', QuizGamePage()),
+            SizedBox(height: 12),
+            appButton(context, '🔤 Word Scramble', WordScramblePage()),
+            SizedBox(height: 12),
+            appButton(context, '➕ Math Quiz', MathQuizPage()),
+            SizedBox(height: 12),
+            appButton(context, '👨‍🏫 Hangman', HangmanPage()),
+            SizedBox(height: 12),
+            appButton(context, '🧩 Sliding Puzzle', SlidingPuzzlePage()),
+            SizedBox(height: 12),
+            appButton(context, '🎨 Color Match', ColorMatchPage()),
+          ],
+        ),
       ),
     );
   }
